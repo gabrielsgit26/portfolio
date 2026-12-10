@@ -47,13 +47,13 @@ export const Hero = () => (
 
       <div className="hero-visual">
         <img
-          src="/assets/portfolio/portfolio-banner.webp"
-          alt="Gabriel Rios portfolio banner featuring web, game, Python and AI development"
+          src="/assets/portfolio/harpoon.svg"
+          alt="Harpoon Arena browser game artwork"
           fetchPriority="high"
         />
         <div className="hero-visual-caption">
-          <span>A few things I&apos;ve been working on</span>
-          <span>Websites · Software · Games</span>
+          <span>Featured project · Harpoon Arena</span>
+          <span>Browser game · Multiplayer</span>
         </div>
       </div>
     </div>
