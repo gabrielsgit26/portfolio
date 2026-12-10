@@ -47,7 +47,7 @@ export const Hero = () => (
 
       <div className="hero-visual">
         <img
-          src="/assets/portfolio/hero-workspace.svg"
+          src="/assets/portfolio/Warm Modern Developer Workspace.png"
           alt="A clean workspace showing software interfaces, code, and product analytics"
           fetchPriority="high"
         />
