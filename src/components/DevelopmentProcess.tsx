@@ -1,103 +1,84 @@
-import { Box, Container, Heading, Text, VStack, SimpleGrid, useColorModeValue, Flex, Circle } from '@chakra-ui/react'
-import { motion } from 'framer-motion'
+import {
+  Box,
+  Circle,
+  Container,
+  Flex,
+  Heading,
+  SimpleGrid,
+  Text,
+  VStack,
+} from '@chakra-ui/react'
 
-const MotionBox = motion(Box)
-
-const phases = [
+const steps = [
   {
-    title: 'Ideation & Planning',
-    steps: [
-      'Requirements discovery and technical scoping',
-      'Architecture and stack selection',
-      'Roadmap, milestones, and risk assessment',
-    ],
+    number: '01',
+    title: 'Understand the goal',
+    description: 'Clarify the problem, audience, scope, and what a useful result should look like.',
+    details: ['Requirements and priorities', 'User flow and project boundaries', 'Practical technical direction'],
   },
   {
-    title: 'Development',
-    steps: [
-      'Iterative delivery with clean, reviewable commits',
-      'Automated testing and continuous integration',
-      'API design, integrations, and performance tuning',
-    ],
+    number: '02',
+    title: 'Plan and build',
+    description: 'Turn the plan into a working product with steady progress and clear communication.',
+    details: ['Interface and application structure', 'Core features and integrations', 'Reviewable, maintainable code'],
   },
   {
-    title: 'Launch & Growth',
-    steps: [
-      'Production deployment and observability',
-      'Security hardening and operational runbooks',
-      'Iteration based on metrics and user feedback',
-    ],
+    number: '03',
+    title: 'Test and refine',
+    description: 'Check the details, improve rough edges, and prepare the product for its next stage.',
+    details: ['Responsive and functional checks', 'Bug fixes and performance review', 'Handover and next steps'],
   },
 ]
 
-export const DevelopmentProcess = () => {
-  const bg = useColorModeValue('gray.50', 'gray.900')
-  const cardBg = useColorModeValue('white', 'gray.800')
-  const border = useColorModeValue('gray.200', 'gray.700')
-  const muted = useColorModeValue('gray.600', 'gray.400')
-
-  return (
-    <Box as="section" id="process" py={{ base: 20, md: 24 }} bg={bg}>
-      <Container maxW="1280px" px={{ base: 4, md: 8 }}>
-        <VStack spacing={4} textAlign="center" mb={14}>
-          <Heading
-            as="h2"
-            fontSize={{ base: '2xl', md: '3xl' }}
-            fontWeight="700"
-            letterSpacing="-0.02em"
-          >
-            Development Process
-          </Heading>
-          <Text color={muted} maxW="720px" fontSize="lg">
-            A structured approach to shipping reliable software—from discovery through production and iteration.
+export const DevelopmentProcess = () => (
+  <Box as="section" id="process" py={{ base: 20, md: 28 }} bg="surface.page">
+    <Container maxW="1240px" px={{ base: 4, md: 7 }}>
+      <VStack align="stretch" spacing={10}>
+        <Box maxW="720px">
+          <Text color="brand.600" fontWeight="700" fontSize="xs" letterSpacing="0.16em" mb={3}>
+            HOW I WORK
           </Text>
-        </VStack>
+          <Heading as="h2" fontSize={{ base: '3xl', md: '4xl' }} mb={4}>
+            A clear process, from first conversation to delivery.
+          </Heading>
+          <Text color="gray.600" fontSize="lg" lineHeight="1.8">
+            Good collaboration keeps the work focused. I aim to make each stage understandable and keep expectations clear.
+          </Text>
+        </Box>
 
-        <SimpleGrid columns={{ base: 1, md: 3 }} spacing={8}>
-          {phases.map((phase, i) => (
-            <MotionBox
-              key={phase.title}
-              initial={{ opacity: 0, y: 24 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.2 }}
-              transition={{ duration: 0.45, delay: i * 0.1 }}
+        <SimpleGrid columns={{ base: 1, md: 3 }} spacing={5}>
+          {steps.map((step) => (
+            <Box
+              key={step.number}
+              bg="white"
+              rounded="2xl"
+              border="1px solid"
+              borderColor="gray.200"
+              p={{ base: 6, md: 7 }}
+              minH="290px"
             >
-              <VStack
-                align="stretch"
-                spacing={5}
-                bg={cardBg}
-                border="1px solid"
-                borderColor={border}
-                rounded="2xl"
-                p={8}
-                shadow="sm"
-                h="100%"
-                _hover={{ shadow: 'md', borderColor: 'brand.300' }}
-                transition="all 0.2s"
-              >
-                <Flex align="center" gap={3}>
-                  <Circle size="40px" bg="brand.500" color="white" fontWeight="bold" fontSize="sm">
-                    {i + 1}
-                  </Circle>
-                  <Heading as="h3" size="md">
-                    {phase.title}
-                  </Heading>
-                </Flex>
-                <VStack align="start" spacing={3}>
-                  {phase.steps.map((step) => (
-                    <Flex key={step} gap={2} align="start">
-                      <Box mt={2} w={1.5} h={1.5} rounded="full" bg="brand.400" flexShrink={0} />
-                      <Text color={muted} fontSize="sm" lineHeight="tall">
-                        {step}
-                      </Text>
-                    </Flex>
-                  ))}
-                </VStack>
+              <Flex align="center" justify="space-between" mb={6}>
+                <Circle size="44px" bg="blue.50" color="brand.700" fontWeight="800">
+                  {step.number}
+                </Circle>
+                <Box h="1px" flex="1" bg="gray.200" ml={4} />
+              </Flex>
+              <Heading as="h3" fontSize="xl" mb={3}>{step.title}</Heading>
+              <Text color="gray.600" fontSize="sm" lineHeight="1.8" mb={5}>
+                {step.description}
+              </Text>
+              <VStack align="stretch" spacing={2}>
+                {step.details.map((detail) => (
+                  <Flex key={detail} align="center" gap={2}>
+                    <Box boxSize="6px" rounded="full" bg="brand.500" />
+                    <Text color="gray.500" fontSize="xs">{detail}</Text>
+                  </Flex>
+                ))}
               </VStack>
-            </MotionBox>
+            </Box>
           ))}
         </SimpleGrid>
-      </Container>
-    </Box>
-  )
-}
+      </VStack>
+    </Container>
+  </Box>
+)

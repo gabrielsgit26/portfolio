@@ -1,113 +1,57 @@
-import { Box, Container, Heading, Text, SimpleGrid, Icon, VStack, useColorModeValue } from '@chakra-ui/react'
-import { motion } from 'framer-motion'
-import { FaCode, FaPalette, FaLightbulb } from 'react-icons/fa'
+import { Box, Container, Heading, Icon, SimpleGrid, Text, VStack } from '@chakra-ui/react'
+import { FaCompass, FaLayerGroup, FaComments } from 'react-icons/fa'
 import type { IconType } from 'react-icons'
-import { useTranslation } from 'react-i18next'
 
-const MotionBox = motion(Box)
+const principles: { icon: IconType; title: string; description: string }[] = [
+  {
+    icon: FaCompass,
+    title: 'Practical problem-solving',
+    description: 'Start with the actual need, understand the constraints, and build a solution that is useful beyond the demo.',
+  },
+  {
+    icon: FaLayerGroup,
+    title: 'Thoughtful engineering',
+    description: 'Keep the architecture understandable, the interface responsive, and the codebase maintainable as a product grows.',
+  },
+  {
+    icon: FaComments,
+    title: 'Clear collaboration',
+    description: 'Communicate progress, set realistic expectations, and make decisions together instead of leaving people guessing.',
+  },
+]
 
-interface FeatureProps {
-  icon: IconType
-  title: string
-  text: string
-}
-
-const Feature = ({ icon, title, text }: FeatureProps) => {
-  return (
-    <VStack
-      p={8}
-      bg={useColorModeValue('white', 'gray.800')}
-      rounded="2xl"
-      border="1px solid"
-      borderColor={useColorModeValue('gray.200', 'gray.700')}
-      shadow="sm"
-      spacing={4}
-      align="start"
-      transition="all 0.2s"
-      _hover={{ shadow: 'md', borderColor: 'brand.200' }}
-    >
-      <Icon as={icon} w={10} h={10} color="brand.500" />
-      <Heading size="md">{title}</Heading>
-      <Text color={useColorModeValue('gray.600', 'gray.300')}>{text}</Text>
-    </VStack>
-  )
-}
-
-export const About = () => {
-  const { t } = useTranslation()
-  return (
-    <Box
-      as="section"
-      py={{ base: 20, md: 24 }}
-      bg={useColorModeValue('white', 'gray.900')}
-      id="about"
-    >
-      <Container maxW="1280px" px={{ base: 4, md: 8 }}>
-        <VStack spacing={12}>
-          <MotionBox
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5 }}
-          >
-            <VStack spacing={3} textAlign="center">
-              <Heading
-                as="h2"
-                fontSize={{ base: '2xl', md: '3xl' }}
-                fontWeight="800"
-                letterSpacing="-0.02em"
-                color={useColorModeValue('gray.900', 'white')}
-              >
-                {t('about.title')}
-              </Heading>
-              <Text color={useColorModeValue('gray.600', 'gray.400')} maxW="640px" fontSize="lg">
-                A concise overview of how I approach product engineering—aligned with a polished portfolio presentation.
-              </Text>
-            </VStack>
-          </MotionBox>
-
-          <SimpleGrid columns={{ base: 1, md: 3 }} spacing={10} w="100%">
-            <MotionBox
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: 0.2 }}
-            >
-              <Feature
-                icon={FaCode}
-                title={t('about.features.fullstack.title')}
-                text={t('about.features.fullstack.description')}
-              />
-            </MotionBox>
-
-            <MotionBox
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: 0.4 }}
-            >
-              <Feature
-                icon={FaPalette}
-                title={t('about.features.uiux.title')}
-                text={t('about.features.uiux.description')}
-              />
-            </MotionBox>
-
-            <MotionBox
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: 0.6 }}
-            >
-              <Feature
-                icon={FaLightbulb}
-                title={t('about.features.problemsolving.title')}
-                text={t('about.features.problemsolving.description')}
-              />
-            </MotionBox>
-          </SimpleGrid>
-        </VStack>
-      </Container>
-    </Box>
-  )
-} 
+export const About = () => (
+  <Box as="section" id="about" py={{ base: 20, md: 28 }} bg="white">
+    <Container maxW="1240px" px={{ base: 4, md: 7 }}>
+      <VStack align="stretch" spacing={{ base: 10, md: 14 }}>
+        <Box maxW="780px">
+          <Text color="brand.600" fontWeight="700" fontSize="xs" letterSpacing="0.16em" mb={3}>ABOUT</Text>
+          <Heading as="h2" fontSize={{ base: '3xl', md: '4xl' }} mb={5}>
+            A developer who cares about how the whole product works.
+          </Heading>
+          <Text color="gray.600" fontSize={{ base: 'md', md: 'lg' }} lineHeight="1.9">
+            I&apos;m a software developer with around 10 years of experience building websites, web applications,
+            and digital products. My work spans business websites, SaaS platforms, automation tools, and
+            browser-based games. I enjoy turning ideas into practical solutions, and I care about clean
+            implementation, an easy-to-use interface, and honest communication throughout a project.
+          </Text>
+        </Box>
+        <SimpleGrid columns={{ base: 1, md: 3 }} spacing={5}>
+          {principles.map((item) => (
+            <Box key={item.title} bg="surface.page" border="1px solid" borderColor="gray.200"
+              rounded="2xl" p={{ base: 6, md: 7 }} minH="220px"
+              transition="all 0.2s ease"
+              _hover={{ transform: 'translateY(-4px)', boxShadow: 'soft', borderColor: 'blue.200' }}>
+              <Box display="inline-flex" alignItems="center" justifyContent="center"
+                boxSize="44px" rounded="xl" bg="blue.50" color="brand.600">
+                <Icon as={item.icon} boxSize={5} />
+              </Box>
+              <Heading as="h3" fontSize="lg" mt={5} mb={3}>{item.title}</Heading>
+              <Text color="gray.600" fontSize="sm" lineHeight="1.8">{item.description}</Text>
+            </Box>
+          ))}
+        </SimpleGrid>
+      </VStack>
+    </Container>
+  </Box>
+)

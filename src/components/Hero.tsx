@@ -1,156 +1,114 @@
 import {
-  Box,
-  Container,
-  Heading,
-  Text,
-  Button,
-  VStack,
-  HStack,
-  useColorModeValue,
-  Icon,
-  SimpleGrid,
+  Badge, Box, Button, Container, Flex, Heading, HStack, Icon, SimpleGrid, Text, VStack,
 } from '@chakra-ui/react'
-import { motion } from 'framer-motion'
 import { Link as ScrollLink } from 'react-scroll'
-import { FaGithub, FaEnvelope, FaPhone, FaChevronDown } from 'react-icons/fa'
-import { useTranslation } from 'react-i18next'
-import { AnimatedTechBackground } from './AnimatedTechBackground'
+import { FaArrowRight, FaEnvelope, FaGithub, FaCode, FaGamepad, FaRobot } from 'react-icons/fa'
 
-const MotionDiv = motion.div
-
-const stats = [
-  { label: 'Years Experience', value: '16+' },
-  { label: 'Portfolio Projects', value: '9+' },
-  { label: 'Expertise', value: 'Full-Stack' },
-  { label: 'Location', value: 'CA, USA' },
+const highlights = [
+  { icon: FaCode, label: 'Websites & SaaS products' },
+  { icon: FaRobot, label: 'Automation & AI integrations' },
+  { icon: FaGamepad, label: 'Interactive game experiences' },
 ]
 
-export const Hero = () => {
-  const { t } = useTranslation()
-  const textMuted = useColorModeValue('gray.600', 'gray.400')
-  const cardBg = useColorModeValue('white', 'gray.800')
-  const borderColor = useColorModeValue('gray.200', 'gray.700')
-  const heroBg = useColorModeValue(
-    'linear(to-b, white 0%, #f4f4f5 55%, #e4e4e7 100%)',
-    'linear(to-b, gray.900 0%, #18181b 50%, gray.900 100%)'
-  )
-  const glow = useColorModeValue('brand.200', 'brand.900')
-  const secondaryGlowOpacity = useColorModeValue(0.25, 0.12)
-  const headingColor = useColorModeValue('gray.900', 'white')
-  const iconColor = useColorModeValue('gray.700', 'gray.300')
-  const iconHoverBg = useColorModeValue('gray.100', 'gray.700')
-  const chevronColor = useColorModeValue('brand.600', 'brand.300')
+const stats = [
+  { value: '10 yrs', label: 'Development experience' },
+  { value: '6', label: 'Featured projects' },
+  { value: 'End to end', label: 'Product development' },
+]
 
-  const socialLinks = [
-    { icon: FaGithub, href: 'https://github.com/gabrielsgit26', label: t('hero.social.github') },
-    { icon: FaEnvelope, href: 'mailto:apextechnicalconsulting@gmail.com', label: t('hero.social.telegram') },
-    { icon: FaPhone, href: 'tel:+19257277571', label: t('hero.social.skype') },
-  ]
-
-  return (
-    <Box
-      as="section"
-      pt={{ base: 28, md: 36 }}
-      pb={{ base: 16, md: 24 }}
-      bgGradient={heroBg}
-      id="hero"
-      position="relative"
-      overflow="hidden"
-    >
-      <AnimatedTechBackground />
-      <Box position="absolute" top="-20%" right="-10%" w="480px" h="480px" borderRadius="full" bg={glow} opacity={0.22} filter="blur(100px)" pointerEvents="none" zIndex={0} />
-      <Box position="absolute" bottom="-15%" left="-5%" w="380px" h="380px" borderRadius="full" bg="gray.200" opacity={secondaryGlowOpacity} filter="blur(90px)" pointerEvents="none" zIndex={0} _dark={{ bg: 'gray.700' }} />
-
-      <Container maxW="1280px" px={{ base: 4, md: 8 }} position="relative" zIndex={1}>
-        <VStack spacing={6} align="center" textAlign="center" maxW="900px" mx="auto">
-          <Text
-            fontSize="sm"
-            fontWeight="semibold"
-            letterSpacing="0.2em"
-            textTransform="uppercase"
-            color="brand.600"
-            _dark={{ color: 'brand.300' }}
-          >
-            Hi, I&apos;m
+export const Hero = () => (
+  <Box as="section" id="home" position="relative" overflow="hidden" bg="#0b1220" color="white"
+    pt={{ base: '122px', md: '148px' }} pb={{ base: 20, md: 28 }}>
+    <Box position="absolute" inset="0" pointerEvents="none" opacity={0.4}
+      backgroundImage="linear-gradient(rgba(148,163,184,0.08) 1px, transparent 1px), linear-gradient(90deg, rgba(148,163,184,0.08) 1px, transparent 1px)"
+      backgroundSize="54px 54px" />
+    <Box position="absolute" top="-250px" right="-140px" w={{ base: '340px', md: '600px' }}
+      h={{ base: '340px', md: '600px' }} rounded="full" bg="rgba(37,99,235,0.24)"
+      filter="blur(100px)" pointerEvents="none" />
+    <Container maxW="1240px" px={{ base: 4, md: 7 }} position="relative">
+      <SimpleGrid columns={{ base: 1, lg: 2 }} spacing={{ base: 12, lg: 16 }} alignItems="center">
+        <VStack align="flex-start" spacing={{ base: 5, md: 6 }}>
+          <Badge bg="rgba(59,130,246,0.14)" color="blue.200"
+            border="1px solid rgba(96,165,250,0.28)" px={3} py={2} rounded="full"
+            textTransform="uppercase" letterSpacing="0.12em" fontSize="xs">
+            Independent developer · Open to projects
+          </Badge>
+          <Box>
+            <Text color="blue.300" fontWeight="600" mb={3} letterSpacing="0.08em" fontSize="sm">
+              HELLO, I&apos;M GABRIEL
+            </Text>
+            <Heading as="h1" color="white" fontFamily="heading"
+              fontSize={{ base: '4xl', sm: '5xl', lg: '6xl' }}
+              lineHeight={{ base: 1.08, md: 1.04 }} letterSpacing="-0.055em" maxW="720px">
+              I build digital products that{' '}
+              <Text as="span" color="blue.300">solve real problems.</Text>
+            </Heading>
+          </Box>
+          <Text color="gray.300" fontSize={{ base: 'md', md: 'lg' }} lineHeight="1.85" maxW="620px">
+            Full-stack development for websites, SaaS platforms, automation tools, and interactive experiences.
+            I focus on practical solutions, clear user experiences, and code that is maintainable.
           </Text>
-          <Heading
-            as="h1"
-            fontSize={{ base: '4xl', md: '5xl', lg: '6xl' }}
-            fontWeight="extrabold"
-            letterSpacing="-0.03em"
-            lineHeight="1.05"
-            color={headingColor}
-          >
-            {t('hero.title')}
-          </Heading>
-          <Heading as="h2" size="lg" fontWeight="600" color={textMuted}>
-            Senior Full-Stack &amp; AI Developer
-          </Heading>
-          <Text fontSize={{ base: 'lg', md: 'xl' }} color={textMuted} lineHeight="tall" maxW="640px">
-            {t('hero.subtitle')}
-          </Text>
+          <Flex wrap="wrap" gap={3} pt={1}>
+            <ScrollLink to="projects" smooth duration={500} offset={-82}>
+              <Button colorScheme="blue" size="lg" rightIcon={<FaArrowRight />} px={6}>Explore my work</Button>
+            </ScrollLink>
+            <Button as="a" href="mailto:apextechnicalconsulting@gmail.com" size="lg" variant="outline"
+              borderColor="whiteAlpha.400" color="white" leftIcon={<FaEnvelope />}
+              _hover={{ bg: 'whiteAlpha.100', borderColor: 'whiteAlpha.700' }}>
+              Get in touch
+            </Button>
+          </Flex>
+          <HStack spacing={4} pt={2}>
+            <Button as="a" href="https://github.com/gabrielsgit26" target="_blank" rel="noopener noreferrer"
+              variant="ghost" color="gray.300" size="sm" leftIcon={<FaGithub />}
+              _hover={{ color: 'white', bg: 'whiteAlpha.100' }}>GitHub</Button>
+            <Text color="whiteAlpha.400" fontSize="xs">•</Text>
+            <Text color="gray.400" fontSize="sm">Web · SaaS · AI · Games</Text>
+          </HStack>
+        </VStack>
 
-          <SimpleGrid columns={{ base: 2, md: 4 }} spacing={4} w="100%" maxW="800px">
-            {stats.map((s) => (
-              <Box
-                key={s.label}
-                bg={cardBg}
-                border="1px solid"
-                borderColor={borderColor}
-                rounded="xl"
-                px={4}
-                py={3}
-                textAlign="center"
-                shadow="sm"
-              >
-                <Text fontSize="2xl" fontWeight="800" color="brand.600" _dark={{ color: 'brand.300' }}>
-                  {s.value}
-                </Text>
-                <Text fontSize="xs" color={textMuted} fontWeight="500" mt={1}>
-                  {s.label}
-                </Text>
+        <Box bg="rgba(15,23,42,0.72)" border="1px solid rgba(148,163,184,0.22)"
+          rounded="3xl" p={{ base: 5, md: 7 }} boxShadow="0 30px 90px rgba(0,0,0,0.34)"
+          backdropFilter="blur(18px)" position="relative">
+          <Flex align="center" justify="space-between" mb={7}>
+            <HStack spacing={2}>
+              <Box w="9px" h="9px" rounded="full" bg="#fb7185" />
+              <Box w="9px" h="9px" rounded="full" bg="#fbbf24" />
+              <Box w="9px" h="9px" rounded="full" bg="#34d399" />
+            </HStack>
+            <Text color="gray.500" fontSize="xs" letterSpacing="0.12em" textTransform="uppercase">
+              Developer overview
+            </Text>
+          </Flex>
+          <Text color="blue.300" fontSize="sm" fontWeight="700" mb={2}>BUILDING WITH PURPOSE</Text>
+          <Heading color="white" fontSize={{ base: '2xl', md: '3xl' }} lineHeight="1.2" mb={3}>
+            From first idea to a product people can use.
+          </Heading>
+          <Text color="gray.400" fontSize="sm" lineHeight="1.8" mb={7}>
+            A balanced mix of frontend craft, backend engineering, and product thinking—without losing sight
+            of the people using the software.
+          </Text>
+          <VStack align="stretch" spacing={3} mb={7}>
+            {highlights.map((item) => (
+              <HStack key={item.label} bg="rgba(30,41,59,0.72)"
+                border="1px solid rgba(148,163,184,0.12)" rounded="xl" px={4} py={3} spacing={3}>
+                <Flex boxSize="36px" rounded="lg" align="center" justify="center" bg="rgba(59,130,246,0.15)">
+                  <Icon as={item.icon} color="blue.300" />
+                </Flex>
+                <Text color="gray.200" fontSize="sm" fontWeight="600">{item.label}</Text>
+              </HStack>
+            ))}
+          </VStack>
+          <SimpleGrid columns={3} spacing={2}>
+            {stats.map((item) => (
+              <Box key={item.label} borderTop="1px solid" borderColor="whiteAlpha.200" pt={4}>
+                <Text color="white" fontWeight="800" fontSize={{ base: 'lg', md: 'xl' }}>{item.value}</Text>
+                <Text color="gray.500" fontSize="xs" lineHeight="1.5" mt={1}>{item.label}</Text>
               </Box>
             ))}
           </SimpleGrid>
-
-          <HStack spacing={2}>
-            {socialLinks.map((link) => (
-              <Button
-                key={link.label}
-                as="a"
-                href={link.href}
-                {...(link.href.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-                variant="ghost"
-                size="md"
-                rounded="full"
-                color={iconColor}
-                _hover={{ color: 'brand.500', bg: iconHoverBg }}
-              >
-                <Icon as={link.icon} boxSize={5} />
-              </Button>
-            ))}
-          </HStack>
-
-          <Box pt={4}>
-            <ScrollLink
-              to="about"
-              smooth
-              duration={500}
-              offset={-70}
-              aria-label="Scroll down to about section"
-              style={{ display: 'inline-block', cursor: 'pointer' }}
-            >
-              <MotionDiv
-                style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center' }}
-                animate={{ y: [0, 10, 0] }}
-                transition={{ duration: 1.6, repeat: Infinity, ease: 'easeInOut' }}
-              >
-                <Icon as={FaChevronDown} boxSize={9} color={chevronColor} opacity={0.9} />
-              </MotionDiv>
-            </ScrollLink>
-          </Box>
-        </VStack>
-      </Container>
-    </Box>
-  )
-}
+        </Box>
+      </SimpleGrid>
+    </Container>
+  </Box>
+)

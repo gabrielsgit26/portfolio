@@ -1,26 +1,25 @@
-import { ChakraProvider, Box, ColorModeScript } from '@chakra-ui/react'
+import { ChakraProvider, Box } from '@chakra-ui/react'
 import theme from './theme'
 import { Navbar } from './components/Navbar'
 import { Hero } from './components/Hero'
 import { About } from './components/About'
-import { Projects } from './components/Projects'
-import { Footer } from './components/Footer'
 import { Skills } from './components/Skills'
-import { AIAutomationSkills } from './components/AIAutomationSkills'
+import { Projects } from './components/Projects'
 import { DevelopmentProcess } from './components/DevelopmentProcess'
+import { Footer } from './components/Footer'
 
 function App() {
   return (
     <ChakraProvider theme={theme}>
-      <ColorModeScript initialColorMode={theme.config.initialColorMode} />
-      <Box minH="100vh" bg="gray.50" _dark={{ bg: 'gray.900' }} w="100%">
+      <Box minH="100vh" w="100%" bg="surface.page" overflowX="hidden">
         <Navbar />
-        <Hero />
-        <About />
-        <Skills />
-        <AIAutomationSkills />
-        <Projects />
-        <DevelopmentProcess />
+        <main>
+          <Hero />
+          <About />
+          <Skills />
+          <Projects />
+          <DevelopmentProcess />
+        </main>
         <Footer />
       </Box>
     </ChakraProvider>

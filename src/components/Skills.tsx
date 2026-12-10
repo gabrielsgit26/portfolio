@@ -1,148 +1,65 @@
-import {
-  Box,
-  Container,
-  Heading,
-  Text,
-  SimpleGrid,
-  VStack,
-  useColorModeValue,
-  Progress,
-  Flex,
-} from '@chakra-ui/react'
-import { motion } from 'framer-motion'
-import { useTranslation } from 'react-i18next'
-import { AnimatedTechBackground } from './AnimatedTechBackground'
+import { Badge, Box, Container, Heading, Icon, SimpleGrid, Text, VStack, Flex } from '@chakra-ui/react'
+import { FaCode, FaServer, FaRobot } from 'react-icons/fa'
+import type { IconType } from 'react-icons'
 
-const MotionBox = motion(Box)
-
-const coreTech = [
-  { name: 'React / Next.js', percent: 95, note: 'Expert • Web platforms' },
-  { name: 'Python / FastAPI', percent: 92, note: 'Expert • APIs & AI services' },
-  { name: 'TypeScript', percent: 90, note: 'Advanced • Full-stack typing' },
-  { name: 'Node.js', percent: 88, note: 'Advanced • Services & tooling' },
+const groups: { title: string; description: string; icon: IconType; skills: string[] }[] = [
+  {
+    title: 'Frontend development',
+    description: 'Interfaces that feel clear, responsive, and consistent across devices.',
+    icon: FaCode,
+    skills: ['React', 'Next.js', 'TypeScript', 'JavaScript', 'HTML5', 'CSS3', 'Responsive UI', 'UI/UX implementation'],
+  },
+  {
+    title: 'Backend & data',
+    description: 'Application logic, integrations, and data models that support real workflows.',
+    icon: FaServer,
+    skills: ['Node.js', 'Python', 'REST APIs', 'PostgreSQL', 'Prisma', 'SQL', 'SMTP / IMAP', 'Authentication'],
+  },
+  {
+    title: 'Automation & products',
+    description: 'Tools that connect services, reduce repetitive work, and make products more useful.',
+    icon: FaRobot,
+    skills: ['SaaS development', 'Workflow automation', 'AI API integration', 'Email campaign systems', 'Multiplayer game systems', 'Git & GitHub'],
+  },
 ]
 
-const specialized = [
-  { name: 'AI Agents & Automation', percent: 90 },
-  { name: 'AWS / Azure', percent: 85 },
-  { name: 'PostgreSQL / MongoDB', percent: 88 },
-]
-
-export const Skills = () => {
-  const { t } = useTranslation()
-  const bg = useColorModeValue('#fafafa', 'gray.900')
-  const cardBg = useColorModeValue('white', 'gray.800')
-  const borderColor = useColorModeValue('gray.200', 'gray.700')
-  const muted = useColorModeValue('gray.600', 'gray.400')
-  const trackBg = useColorModeValue('gray.100', 'gray.700')
-
-  return (
-    <Box as="section" py={{ base: 20, md: 24 }} position="relative" bg={bg} id="skills" overflow="hidden">
-      <AnimatedTechBackground />
-      <Container maxW="1280px" px={{ base: 4, md: 8 }} position="relative" zIndex={1}>
-        <VStack spacing={4} textAlign="center" mb={14}>
-          <Heading
-            as="h2"
-            fontSize={{ base: '2xl', md: '3xl' }}
-            fontWeight="800"
-            letterSpacing="-0.02em"
-            bgGradient="linear(to-r, brand.700, brand.400)"
-            bgClip="text"
-          >
-            Technical Expertise
+export const Skills = () => (
+  <Box as="section" id="skills" py={{ base: 20, md: 28 }} bg="surface.page">
+    <Container maxW="1240px" px={{ base: 4, md: 7 }}>
+      <VStack align="stretch" spacing={10}>
+        <Box maxW="720px">
+          <Text color="brand.600" fontWeight="700" fontSize="xs" letterSpacing="0.16em" mb={3}>WHAT I WORK WITH</Text>
+          <Heading as="h2" fontSize={{ base: '3xl', md: '4xl' }} mb={4}>
+            Skills for building complete products.
           </Heading>
-          <Text color={muted} maxW="720px" fontSize="lg">
-            Deep hands-on experience across frontend frameworks, backend APIs, AI automation, databases, and cloud platforms—with measurable proficiency across the stack.
+          <Text color="gray.600" fontSize="lg" lineHeight="1.8">
+            A practical toolkit across the interface, application layer, and the systems that connect them.
           </Text>
-        </VStack>
-
-        <SimpleGrid columns={{ base: 1, lg: 2 }} spacing={10} w="100%">
-          <MotionBox
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.45 }}
-          >
-            <VStack
-              align="stretch"
-              spacing={6}
-              bg={cardBg}
-              p={{ base: 6, md: 8 }}
-              rounded="2xl"
-              border="1px solid"
-              borderColor={borderColor}
-              shadow="sm"
-            >
-              <Heading size="md">Core Technologies</Heading>
-              {coreTech.map((row) => (
-                <Box key={row.name}>
-                  <Flex justify="space-between" align="baseline" mb={1} gap={4}>
-                    <Text fontWeight="semibold">{row.name}</Text>
-                    <Text fontSize="sm" color="brand.600" fontWeight="bold">
-                      {row.percent}%
-                    </Text>
-                  </Flex>
-                  <Text fontSize="xs" color={muted} mb={2}>
-                    {row.note}
-                  </Text>
-                  <Progress
-                    value={row.percent}
-                    size="sm"
-                    rounded="full"
-                    colorScheme="brand"
-                    bg={trackBg}
-                  />
-                </Box>
-              ))}
-            </VStack>
-          </MotionBox>
-
-          <MotionBox
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.45, delay: 0.1 }}
-          >
-            <VStack
-              align="stretch"
-              spacing={6}
-              bg={cardBg}
-              p={{ base: 6, md: 8 }}
-              rounded="2xl"
-              border="1px solid"
-              borderColor={borderColor}
-              shadow="sm"
-            >
-              <Heading size="md">Specialized Skills</Heading>
-              {specialized.map((row) => (
-                <Box key={row.name}>
-                  <Flex justify="space-between" mb={2}>
-                    <Text fontWeight="medium">{row.name}</Text>
-                    <Text fontSize="sm" color={muted}>
-                      {row.percent}%
-                    </Text>
-                  </Flex>
-                  <Progress
-                    value={row.percent}
-                    size="sm"
-                    rounded="full"
-                    colorScheme="brand"
-                    bg={trackBg}
-                  />
-                </Box>
-              ))}
-              <Box pt={2}>
-                <Text fontSize="sm" color={muted} fontWeight="medium" mb={2}>
-                  {t('skills.title')}
-                </Text>
-                <Text fontSize="sm" color={muted} lineHeight="tall">
-                  Also fluent across Vue, Angular, mobile (React Native / Flutter), PHP, Ruby, Rust, and enterprise IT leadership when projects demand it.
-                </Text>
-              </Box>
-            </VStack>
-          </MotionBox>
+        </Box>
+        <SimpleGrid columns={{ base: 1, md: 3 }} spacing={5}>
+          {groups.map((group) => (
+            <Box key={group.title} bg="white" border="1px solid" borderColor="gray.200"
+              rounded="2xl" p={{ base: 6, md: 7 }} boxShadow="0 8px 28px rgba(15,23,42,0.04)" h="100%">
+              <Flex display="inline-flex" alignItems="center" justifyContent="center"
+                boxSize="46px" rounded="xl" bg="blue.50" color="brand.600" mb={5}>
+                <Icon as={group.icon} boxSize={5} />
+              </Flex>
+              <Heading as="h3" fontSize="lg" mb={2}>{group.title}</Heading>
+              <Text color="gray.600" fontSize="sm" lineHeight="1.7" minH={{ md: '72px' }}>
+                {group.description}
+              </Text>
+              <Flex wrap="wrap" gap={2} mt={5}>
+                {group.skills.map((skill) => (
+                  <Badge key={skill} bg="gray.100" color="gray.700" fontSize="xs"
+                    fontWeight="600" rounded="md" px={2.5} py={1.5} textTransform="none">
+                    {skill}
+                  </Badge>
+                ))}
+              </Flex>
+            </Box>
+          ))}
         </SimpleGrid>
-      </Container>
-    </Box>
-  )
-}
+      </VStack>
+    </Container>
+  </Box>
+)
