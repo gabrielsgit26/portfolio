@@ -335,15 +335,15 @@ img {
 
 .hero-visual {
   overflow: hidden;
-  border: 1px solid #172333;
-  border-radius: 13px;
-  background: #07182a;
-  box-shadow: 0 24px 55px rgba(24, 36, 49, 0.15);
+  border: 1px solid #e3ddd3;
+  border-radius: 16px;
+  background: #f4f0e9;
+  box-shadow: 0 24px 55px rgba(45, 42, 35, 0.11);
 }
 
 .hero-visual img {
   width: 100%;
-  aspect-ratio: 3 / 2;
+  aspect-ratio: 1200 / 820;
   object-fit: cover;
 }
 
@@ -352,15 +352,15 @@ img {
   align-items: center;
   justify-content: space-between;
   gap: 18px;
-  padding: 15px 18px;
-  border-top: 1px solid rgba(255,255,255,0.12);
-  background: #0b1726;
-  color: #d6dce4;
+  padding: 14px 18px;
+  border-top: 1px solid #e5ded4;
+  background: #fbfaf7;
+  color: #465149;
   font-size: 11px;
 }
 
 .hero-visual-caption span:last-child {
-  color: #8da1b7;
+  color: #858b82;
   white-space: nowrap;
 }
 
