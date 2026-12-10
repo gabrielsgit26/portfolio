@@ -93,7 +93,7 @@ const projects: Project[] = [
 const filters: Filter[] = ['All', 'Web', 'SaaS', 'Games']
 
 // Resolve public assets through Vite's base path and refresh stale browser caches.
-const assetUrl = (path: string) => `${import.meta.env.BASE_URL}${path.replace(/^\\/+/, '')}?v=20261210`
+const assetUrl = (path: string) => `${import.meta.env.BASE_URL}${path.replace(/^\/+/, '')}?v=20261210`
 
 export const Projects = () => {
   const [activeFilter, setActiveFilter] = useState<Filter>('All')
@@ -153,7 +153,7 @@ export const Projects = () => {
                     const image = event.currentTarget
                     if (image.dataset.fallbackAttempted === 'true') return
                     image.dataset.fallbackAttempted = 'true'
-                    image.src = assetUrl(project.image.replace(/\\.webp$/i, '.svg'))
+                    image.src = assetUrl(project.image.replace(/\.webp$/i, '.svg'))
                   }}
                 />
               </div>
@@ -198,7 +198,7 @@ export const Projects = () => {
                 const image = event.currentTarget
                 if (image.dataset.fallbackAttempted === 'true') return
                 image.dataset.fallbackAttempted = 'true'
-                image.src = assetUrl(selectedProject.image.replace(/\\.webp$/i, '.svg'))
+                image.src = assetUrl(selectedProject.image.replace(/\.webp$/i, '.svg'))
               }}
             />
             <p className="project-category">{selectedProject.category}{selectedProject.status ? ` · ${selectedProject.status}` : ''}</p>
