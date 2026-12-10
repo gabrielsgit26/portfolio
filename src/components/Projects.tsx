@@ -92,6 +92,9 @@ const projects: Project[] = [
 
 const filters: Filter[] = ['All', 'Web', 'SaaS', 'Games']
 
+// Resolve public assets through Vite's base path and refresh stale browser caches.
+const assetUrl = (path: string) => `${import.meta.env.BASE_URL}${path.replace(/^\\/+/, '')}?v=20261210`
+
 export const Projects = () => {
   const [activeFilter, setActiveFilter] = useState<Filter>('All')
   const [selectedProject, setSelectedProject] = useState<Project | null>(null)
@@ -137,18 +140,20 @@ export const Projects = () => {
         </div>
 
         <div className="project-grid">
-          {visibleProjects.map((project) => (
+          {visibleProjects.map((project, index) => (
             <article className="project-card" key={project.id}>
               <div className="project-image-wrap">
                 <img
                   className="project-image"
-                  src={project.image}
+                  src={assetUrl(project.image)}
                   alt={`${project.title} project preview`}
-                  loading="lazy"
+                  loading={index < 3 ? 'eager' : 'lazy'}
                   decoding="async"
                   onError={(event) => {
-                    event.currentTarget.onerror = null
-                    event.currentTarget.src = project.image.replace('.webp', '.svg')
+                    const image = event.currentTarget
+                    if (image.dataset.fallbackAttempted === 'true') return
+                    image.dataset.fallbackAttempted = 'true'
+                    image.src = assetUrl(project.image.replace(/\\.webp$/i, '.svg'))
                   }}
                 />
               </div>
@@ -187,11 +192,13 @@ export const Projects = () => {
             </button>
             <img
               className="project-modal-image"
-              src={selectedProject.image}
+              src={assetUrl(selectedProject.image)}
               alt={`${selectedProject.title} project preview`}
               onError={(event) => {
-                event.currentTarget.onerror = null
-                event.currentTarget.src = selectedProject.image.replace('.webp', '.svg')
+                const image = event.currentTarget
+                if (image.dataset.fallbackAttempted === 'true') return
+                image.dataset.fallbackAttempted = 'true'
+                image.src = assetUrl(selectedProject.image.replace(/\\.webp$/i, '.svg'))
               }}
             />
             <p className="project-category">{selectedProject.category}{selectedProject.status ? ` · ${selectedProject.status}` : ''}</p>
