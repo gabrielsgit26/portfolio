@@ -23,7 +23,7 @@ const projects: Project[] = [
     id: 'naijabet',
     title: 'NaijaBet',
     category: 'Web',
-    image: '/assets/portfolio/naijabet.svg',
+    image: '/assets/portfolio/naijabet.webp',
     description: 'A sportsbook and casino platform with live sports markets, betting categories and casino content.',
     details: 'NaijaBet brings sports betting and casino content together in one place. The platform presents a wide range of sports and markets, with an interface designed to work across desktop and mobile.',
     tags: ['Sportsbook', 'Casino', 'Responsive platform'],
@@ -35,7 +35,7 @@ const projects: Project[] = [
     id: 'growthsquad',
     title: 'GrowthSquad AI',
     category: 'Web',
-    image: '/assets/portfolio/growthsquad.svg',
+    image: '/assets/portfolio/growthsquad.webp',
     description: 'A business growth website introducing sales tools and services for contractors.',
     details: 'GrowthSquad AI presents a platform focused on helping contractors organize and grow their sales activity. The site combines product messaging, service information and a clear path for visitors to learn more.',
     tags: ['Business website', 'Product presentation', 'Responsive design'],
@@ -47,7 +47,7 @@ const projects: Project[] = [
     id: 'harpoon-arena',
     title: 'Harpoon Arena',
     category: 'Games',
-    image: '/assets/portfolio/harpoon.svg',
+    image: '/assets/portfolio/harpoon.webp',
     description: 'A browser-based multiplayer arena game with short competitive rounds and room-based play.',
     details: 'Harpoon Arena is a browser game built for quick matches with friends. Players can create a room, share a room code, or practise solo against bots. It runs in the browser, so there is no download required.',
     tags: ['Browser game', 'Multiplayer', 'Game mechanics'],
@@ -59,7 +59,7 @@ const projects: Project[] = [
     id: 'poker',
     title: 'Texas Hold’em Poker',
     category: 'Games',
-    image: '/assets/portfolio/poker.svg',
+    image: '/assets/portfolio/poker.webp',
     description: 'A Texas Hold’em poker experience designed as a Telegram Mini App.',
     details: 'This project explores bringing a familiar poker table experience into Telegram. The interface includes player positions, chip stacks, community cards and the core actions players expect during a hand.',
     tags: ['Telegram Mini App', 'Poker', 'Mobile experience'],
@@ -70,7 +70,7 @@ const projects: Project[] = [
     id: 'jewelry',
     title: 'Jewelry Website',
     category: 'Web',
-    image: '/assets/portfolio/jewelry.svg',
+    image: '/assets/portfolio/jewelry.webp',
     description: 'A responsive jewelry storefront concept with a clean, premium product presentation.',
     details: 'This website showcase focuses on refined typography, product imagery and a layout that feels consistent across desktop, tablet and mobile screens.',
     tags: ['Website design', 'E-commerce', 'Responsive UI'],
@@ -81,7 +81,7 @@ const projects: Project[] = [
     id: 'cold-outreach',
     title: 'Cold Outreach Manager',
     category: 'SaaS',
-    image: '/assets/portfolio/cold-outreach.svg',
+    image: '/assets/portfolio/cold-outreach.webp',
     description: 'A campaign workspace for organizing contacts, email sequences, mailboxes and outreach activity.',
     details: 'I’m building this as a practical workspace for managing outbound campaigns. The current product direction covers contact imports, reusable templates, follow-up sequences, sender mailboxes, scheduling and campaign reporting.',
     tags: ['Next.js', 'TypeScript', 'PostgreSQL', 'Prisma'],
@@ -140,7 +140,17 @@ export const Projects = () => {
           {visibleProjects.map((project) => (
             <article className="project-card" key={project.id}>
               <div className="project-image-wrap">
-                <img className="project-image" src={project.image} alt={project.title} loading="lazy" />
+                <img
+                  className="project-image"
+                  src={project.image}
+                  alt={`${project.title} project preview`}
+                  loading="lazy"
+                  decoding="async"
+                  onError={(event) => {
+                    event.currentTarget.onerror = null
+                    event.currentTarget.src = project.image.replace('.webp', '.svg')
+                  }}
+                />
               </div>
               <div className="project-card-body">
                 <p className="project-category">{project.category}{project.status ? ` · ${project.status}` : ''}</p>
@@ -175,7 +185,15 @@ export const Projects = () => {
             <button className="modal-close" type="button" aria-label="Close project details" onClick={() => setSelectedProject(null)}>
               <FaXmark />
             </button>
-            <img className="project-modal-image" src={selectedProject.image} alt="" />
+            <img
+              className="project-modal-image"
+              src={selectedProject.image}
+              alt={`${selectedProject.title} project preview`}
+              onError={(event) => {
+                event.currentTarget.onerror = null
+                event.currentTarget.src = selectedProject.image.replace('.webp', '.svg')
+              }}
+            />
             <p className="project-category">{selectedProject.category}{selectedProject.status ? ` · ${selectedProject.status}` : ''}</p>
             <h3 id="project-dialog-title">{selectedProject.title}</h3>
             <p>{selectedProject.details}</p>
