@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { FaBars, FaTimes, FaArrowUpRightFromSquare } from 'react-icons/fa6'
+import { FaBars, FaXmark, FaArrowUpRightFromSquare } from 'react-icons/fa6'
 
 const links = [
   { label: 'About', href: '#about' },
@@ -41,7 +41,7 @@ export const Navbar = () => {
           aria-expanded={menuOpen}
           onClick={() => setMenuOpen((open) => !open)}
         >
-          {menuOpen ? <FaTimes /> : <FaBars />}
+          {menuOpen ? <FaXmark /> : <FaBars />}
         </button>
       </div>
 
