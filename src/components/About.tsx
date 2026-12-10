@@ -1,57 +1,54 @@
-import { Box, Container, Heading, Icon, SimpleGrid, Text, VStack } from '@chakra-ui/react'
-import { FaCompass, FaLayerGroup, FaComments } from 'react-icons/fa'
-import type { IconType } from 'react-icons'
-
-const principles: { icon: IconType; title: string; description: string }[] = [
+const notes = [
   {
-    icon: FaCompass,
-    title: 'Practical problem-solving',
-    description: 'Start with the actual need, understand the constraints, and build a solution that is useful beyond the demo.',
+    number: '01',
+    title: 'I look at the whole product',
+    text: 'The interface matters, but so do the data, integrations, and small details behind it.',
   },
   {
-    icon: FaLayerGroup,
-    title: 'Thoughtful engineering',
-    description: 'Keep the architecture understandable, the interface responsive, and the codebase maintainable as a product grows.',
+    number: '02',
+    title: 'I keep the work practical',
+    text: 'I prefer a clear plan, useful features, and steady progress over complexity for its own sake.',
   },
   {
-    icon: FaComments,
-    title: 'Clear collaboration',
-    description: 'Communicate progress, set realistic expectations, and make decisions together instead of leaving people guessing.',
+    number: '03',
+    title: 'I communicate clearly',
+    text: 'I like keeping expectations realistic and making sure the next step is always understood.',
+  },
+  {
+    number: '04',
+    title: 'I keep learning',
+    text: 'I enjoy exploring new tools and applying them when they genuinely improve the result.',
   },
 ]
 
 export const About = () => (
-  <Box as="section" id="about" py={{ base: 20, md: 28 }} bg="white">
-    <Container maxW="1240px" px={{ base: 4, md: 7 }}>
-      <VStack align="stretch" spacing={{ base: 10, md: 14 }}>
-        <Box maxW="780px">
-          <Text color="brand.600" fontWeight="700" fontSize="xs" letterSpacing="0.16em" mb={3}>ABOUT</Text>
-          <Heading as="h2" fontSize={{ base: '3xl', md: '4xl' }} mb={5}>
-            A developer who cares about how the whole product works.
-          </Heading>
-          <Text color="gray.600" fontSize={{ base: 'md', md: 'lg' }} lineHeight="1.9">
-            I&apos;m a software developer with around 10 years of experience building websites, web applications,
-            and digital products. My work spans business websites, SaaS platforms, automation tools, and
-            browser-based games. I enjoy turning ideas into practical solutions, and I care about clean
-            implementation, an easy-to-use interface, and honest communication throughout a project.
-          </Text>
-        </Box>
-        <SimpleGrid columns={{ base: 1, md: 3 }} spacing={5}>
-          {principles.map((item) => (
-            <Box key={item.title} bg="surface.page" border="1px solid" borderColor="gray.200"
-              rounded="2xl" p={{ base: 6, md: 7 }} minH="220px"
-              transition="all 0.2s ease"
-              _hover={{ transform: 'translateY(-4px)', boxShadow: 'soft', borderColor: 'blue.200' }}>
-              <Box display="inline-flex" alignItems="center" justifyContent="center"
-                boxSize="44px" rounded="xl" bg="blue.50" color="brand.600">
-                <Icon as={item.icon} boxSize={5} />
-              </Box>
-              <Heading as="h3" fontSize="lg" mt={5} mb={3}>{item.title}</Heading>
-              <Text color="gray.600" fontSize="sm" lineHeight="1.8">{item.description}</Text>
-            </Box>
-          ))}
-        </SimpleGrid>
-      </VStack>
-    </Container>
-  </Box>
+  <section className="section section--white" id="about">
+    <div className="container about-grid">
+      <div>
+        <p className="section-kicker">A bit about me</p>
+        <h2 className="section-heading">Good software starts with understanding the problem.</h2>
+      </div>
+      <div>
+        <p className="about-copy">
+          I&apos;m a software developer who enjoys taking an idea and turning it into something people
+          can actually use. Over the last four years, I&apos;ve worked across websites, web applications,
+          SaaS products and games. I&apos;m comfortable moving between the frontend and backend, and I
+          care about keeping the experience straightforward for the people using what I build.
+        </p>
+        <p className="about-copy" style={{ marginTop: 14 }}>
+          I value thoughtful decisions, reliable implementation and open communication. I don&apos;t
+          believe every project needs a complicated solution—just the right one for the job.
+        </p>
+      </div>
+    </div>
+    <div className="container about-notes" style={{ marginTop: 48 }}>
+      {notes.map((note) => (
+        <article className="about-note" key={note.number}>
+          <span className="about-note-number">{note.number}</span>
+          <h3>{note.title}</h3>
+          <p>{note.text}</p>
+        </article>
+      ))}
+    </div>
+  </section>
 )

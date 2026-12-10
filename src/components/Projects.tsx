@@ -1,319 +1,201 @@
-import {
-  Badge,
-  Box,
-  Button,
-  Container,
-  Flex,
-  Heading,
-  HStack,
-  Image,
-  Link,
-  Modal,
-  ModalBody,
-  ModalCloseButton,
-  ModalContent,
-  ModalHeader,
-  ModalOverlay,
-  SimpleGrid,
-  Text,
-  useDisclosure,
-  VStack,
-} from '@chakra-ui/react'
-import { useMemo, useState } from 'react'
-import { FaArrowRight, FaExternalLinkAlt } from 'react-icons/fa'
-import { motion } from 'framer-motion'
+import { useEffect, useMemo, useState } from 'react'
+import { FaArrowUpRightFromSquare, FaArrowRight, FaXmark } from 'react-icons/fa6'
 
-const MotionBox = motion(Box)
+type Category = 'Web' | 'SaaS' | 'Games'
+type Filter = 'All' | Category
 
-type ProjectCategory = 'Web' | 'SaaS' | 'Games'
-type FilterCategory = 'All' | ProjectCategory
-
-interface Project {
+type Project = {
   id: string
   title: string
-  category: ProjectCategory
-  status: string
+  category: Category
+  image: string
   description: string
   details: string
-  image: string
-  stack: string[]
-  features: string[]
-  liveUrl?: string
+  tags: string[]
+  highlights: string[]
+  url?: string
+  urlLabel?: string
+  status?: string
 }
 
 const projects: Project[] = [
   {
     id: 'naijabet',
-    title: 'NaijaBet — Sportsbook & Casino',
+    title: 'NaijaBet',
     category: 'Web',
-    status: 'Live project',
-    description: 'A sports betting and casino platform with live markets, event listings, and a responsive experience.',
-    details: 'NaijaBet brings sports and casino content into one platform. The public site presents live sports markets, odds, popular sports, and casino games, with responsive layouts for desktop and mobile users.',
-    image: '/assets/portfolio/naijabet.svg',
-    stack: ['Sportsbook', 'Live markets', 'Casino', 'Responsive web'],
-    features: ['Live event and market browsing', 'Sports and casino sections', 'Responsive desktop and mobile layouts'],
-    liveUrl: 'https://naijabet.com/',
+    image: '/assets/portfolio/naijabet.webp',
+    description: 'A sportsbook and casino platform with live sports markets, betting categories and casino content.',
+    details: 'NaijaBet brings sports betting and casino content together in one place. The platform presents a wide range of sports and markets, with an interface designed to work across desktop and mobile.',
+    tags: ['Sportsbook', 'Casino', 'Responsive platform'],
+    highlights: ['Sports and event browsing', 'Live market presentation', 'Mobile-friendly layouts'],
+    url: 'https://naijabet.com/',
+    urlLabel: 'Visit NaijaBet',
   },
   {
     id: 'growthsquad',
-    title: 'GrowthSquad AI — Business Growth',
+    title: 'GrowthSquad AI',
     category: 'Web',
-    status: 'Website',
-    description: 'A business-focused digital experience for presenting sales tools, performance tracking, and growth services.',
-    details: 'The GrowthSquad AI website pairs a direct brand message with a product-style presentation. The visual direction uses a dark interface, bold orange accents, laptop and mobile previews, and clear paths into the business offering.',
-    image: '/assets/portfolio/growthsquad.svg',
-    stack: ['Website design', 'Responsive UI', 'Product presentation', 'Business growth'],
-    features: ['Responsive landing-page layout', 'Clear service and benefit messaging', 'Desktop and mobile presentation'],
-    liveUrl: 'https://growthsquadai.com/',
+    image: '/assets/portfolio/growthsquad.webp',
+    description: 'A business growth website introducing sales tools and services for contractors.',
+    details: 'GrowthSquad AI presents a platform focused on helping contractors organize and grow their sales activity. The site combines product messaging, service information and a clear path for visitors to learn more.',
+    tags: ['Business website', 'Product presentation', 'Responsive design'],
+    highlights: ['Clear service and product messaging', 'Responsive desktop and mobile layout', 'Consistent brand presentation'],
+    url: 'https://growthsquadai.com/',
+    urlLabel: 'Visit GrowthSquad AI',
   },
   {
     id: 'harpoon-arena',
-    title: 'Harpoon Arena — Multiplayer Game',
+    title: 'Harpoon Arena',
     category: 'Games',
-    status: 'Playable in browser',
-    description: 'A browser-based action game built around harpoon combat, grappling movement, and short multiplayer rounds.',
-    details: 'Harpoon Arena focuses on a simple, readable gameplay loop: aim, fire a harpoon, hook and reel opponents, and use movement to stay in the fight. Players can create rooms, invite friends with a room code, or practice against bots.',
-    image: '/assets/portfolio/harpoon.svg',
-    stack: ['Browser game', 'Multiplayer', 'Game mechanics', 'Responsive controls'],
-    features: ['Harpoon hook-and-reel combat', 'Private rooms with room codes', 'Solo practice against bots', 'Desktop and mobile controls'],
-    liveUrl: 'https://game.harpooninnovation.com/',
+    image: '/assets/portfolio/harpoon.webp',
+    description: 'A browser-based multiplayer arena game with short competitive rounds and room-based play.',
+    details: 'Harpoon Arena is a browser game built for quick matches with friends. Players can create a room, share a room code, or practise solo against bots. It runs in the browser, so there is no download required.',
+    tags: ['Browser game', 'Multiplayer', 'Game mechanics'],
+    highlights: ['Private rooms with shareable codes', 'Solo practice against bots', 'Desktop and mobile controls'],
+    url: 'https://game.harpooninnovation.com/',
+    urlLabel: 'Play Harpoon Arena',
   },
   {
     id: 'poker',
-    title: 'Texas Hold’em — Telegram Poker Mini App',
+    title: 'Texas Hold’em Poker',
     category: 'Games',
-    status: 'Portfolio showcase',
-    description: 'A mobile-friendly multiplayer poker experience designed to run inside Telegram.',
-    details: 'The mini app concept brings Texas Hold’em tables into Telegram, with player profiles, chip balances, community cards, and familiar Fold, Check, Call, and Raise actions.',
-    image: '/assets/portfolio/poker.svg',
-    stack: ['Telegram Mini App', 'Multiplayer UI', 'Texas Hold’em', 'Mobile experience'],
-    features: ['Poker table interface', 'Player profiles and chip balances', 'Fold, Check, Call, and Raise actions'],
+    image: '/assets/portfolio/poker.webp',
+    description: 'A Texas Hold’em poker experience designed as a Telegram Mini App.',
+    details: 'This project explores bringing a familiar poker table experience into Telegram. The interface includes player positions, chip stacks, community cards and the core actions players expect during a hand.',
+    tags: ['Telegram Mini App', 'Poker', 'Mobile experience'],
+    highlights: ['Texas Hold’em table layout', 'Player profiles and chip balances', 'Fold, Check, Call and Raise actions'],
+    status: 'Showcase',
   },
   {
     id: 'jewelry',
-    title: 'Jewelry Website — Responsive Storefront',
+    title: 'Jewelry Website',
     category: 'Web',
-    status: 'Design showcase',
-    description: 'An elegant jewelry website concept with a consistent presentation across desktop, tablet, and mobile.',
-    details: 'This showcase focuses on visual hierarchy, refined typography, product presentation, and responsive layouts. The same brand experience is carried across desktop, tablet, and smartphone mockups.',
-    image: '/assets/portfolio/jewelry.svg',
-    stack: ['Responsive web design', 'UI/UX', 'E-commerce presentation', 'Mobile layouts'],
-    features: ['Responsive multi-device layout', 'Editorial product presentation', 'Clear navigation and calls to action'],
+    image: '/assets/portfolio/jewelry.webp',
+    description: 'A responsive jewelry storefront concept with a clean, premium product presentation.',
+    details: 'This website showcase focuses on refined typography, product imagery and a layout that feels consistent across desktop, tablet and mobile screens.',
+    tags: ['Website design', 'E-commerce', 'Responsive UI'],
+    highlights: ['Product-led page layout', 'Consistent multi-device presentation', 'Clear navigation and calls to action'],
+    status: 'Showcase',
   },
   {
     id: 'cold-outreach',
-    title: 'Cold Outreach — Campaign Manager',
+    title: 'Cold Outreach Manager',
     category: 'SaaS',
+    image: '/assets/portfolio/cold-outreach.webp',
+    description: 'A campaign workspace for organizing contacts, email sequences, mailboxes and outreach activity.',
+    details: 'I’m building this as a practical workspace for managing outbound campaigns. The current product direction covers contact imports, reusable templates, follow-up sequences, sender mailboxes, scheduling and campaign reporting.',
+    tags: ['Next.js', 'TypeScript', 'PostgreSQL', 'Prisma'],
+    highlights: ['Campaign overview and progress tracking', 'Contact and recipient management', 'Email templates and follow-up sequences'],
     status: 'In development',
-    description: 'A SaaS workspace for organizing contacts, campaign sequences, sender mailboxes, and outreach activity.',
-    details: 'The project is being developed as a campaign management workspace. Its product direction includes contact imports and mapping, reusable templates, multi-step follow-ups, sender mailbox management, scheduling, and campaign reporting.',
-    image: '/assets/portfolio/cold-outreach.svg',
-    stack: ['Next.js', 'TypeScript', 'Prisma', 'PostgreSQL', 'Email automation'],
-    features: ['Contact import and organization', 'Reusable email templates and follow-up sequences', 'Mailbox and sending configuration', 'Campaign activity and reporting'],
   },
 ]
 
-const filters: FilterCategory[] = ['All', 'Web', 'SaaS', 'Games']
-
-const ProjectCard = ({ project, onDetails }: { project: Project; onDetails: () => void }) => (
-  <Box
-    bg="white"
-    border="1px solid"
-    borderColor="gray.200"
-    rounded="2xl"
-    overflow="hidden"
-    h="100%"
-    display="flex"
-    flexDirection="column"
-    transition="all 0.25s ease"
-    _hover={{
-      transform: 'translateY(-5px)',
-      boxShadow: '0 22px 48px rgba(15,23,42,0.11)',
-      borderColor: 'blue.200',
-    }}
-  >
-    <Box bg="gray.100" overflow="hidden" aspectRatio="4 / 3">
-      <Image
-        src={project.image}
-        alt={project.title}
-        w="100%"
-        h="100%"
-        objectFit="cover"
-        loading="lazy"
-        transition="transform 0.5s ease"
-        _hover={{ transform: 'scale(1.035)' }}
-      />
-    </Box>
-    <VStack align="stretch" spacing={4} p={{ base: 5, md: 6 }} flex="1">
-      <Flex align="center" justify="space-between" gap={3}>
-        <Badge colorScheme={project.category === 'Games' ? 'purple' : project.category === 'SaaS' ? 'orange' : 'blue'} rounded="full" px={3} py={1}>
-          {project.category}
-        </Badge>
-        <Text color="gray.500" fontSize="xs" fontWeight="600">
-          {project.status}
-        </Text>
-      </Flex>
-      <Box>
-        <Heading as="h3" fontSize="lg" lineHeight="1.35" mb={2}>
-          {project.title}
-        </Heading>
-        <Text color="gray.600" fontSize="sm" lineHeight="1.75">
-          {project.description}
-        </Text>
-      </Box>
-      <Flex wrap="wrap" gap={2}>
-        {project.stack.slice(0, 4).map((item) => (
-          <Badge key={item} bg="gray.100" color="gray.700" textTransform="none" fontWeight="500" px={2} py={1} rounded="md">
-            {item}
-          </Badge>
-        ))}
-      </Flex>
-      <Flex mt="auto" align="center" justify="space-between" gap={3}>
-        <Button size="sm" variant="ghost" color="brand.700" px={0} rightIcon={<FaArrowRight />} onClick={onDetails}>
-          Project details
-        </Button>
-        {project.liveUrl ? (
-          <Link
-            href={project.liveUrl}
-            isExternal
-            fontSize="sm"
-            fontWeight="700"
-            color="gray.700"
-            _hover={{ color: 'brand.600', textDecoration: 'none' }}
-            display="inline-flex"
-            alignItems="center"
-            gap={2}
-          >
-            Visit <FaExternalLinkAlt size={11} />
-          </Link>
-        ) : (
-          <Text color="gray.400" fontSize="xs">No public demo</Text>
-        )}
-      </Flex>
-    </VStack>
-  </Box>
-)
+const filters: Filter[] = ['All', 'Web', 'SaaS', 'Games']
 
 export const Projects = () => {
-  const [activeFilter, setActiveFilter] = useState<FilterCategory>('All')
+  const [activeFilter, setActiveFilter] = useState<Filter>('All')
   const [selectedProject, setSelectedProject] = useState<Project | null>(null)
-  const { isOpen, onOpen, onClose } = useDisclosure()
 
   const visibleProjects = useMemo(
     () => activeFilter === 'All' ? projects : projects.filter((project) => project.category === activeFilter),
     [activeFilter],
   )
 
-  const openDetails = (project: Project) => {
-    setSelectedProject(project)
-    onOpen()
-  }
+  useEffect(() => {
+    if (!selectedProject) return
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setSelectedProject(null)
+    }
+    document.addEventListener('keydown', onKeyDown)
+    return () => document.removeEventListener('keydown', onKeyDown)
+  }, [selectedProject])
 
   return (
-    <Box as="section" id="projects" py={{ base: 20, md: 28 }} bg="white">
-      <Container maxW="1240px" px={{ base: 4, md: 7 }}>
-        <VStack align="stretch" spacing={10}>
-          <Flex
-            direction={{ base: 'column', md: 'row' }}
-            align={{ base: 'flex-start', md: 'flex-end' }}
-            justify="space-between"
-            gap={6}
-          >
-            <Box maxW="720px">
-              <Text color="brand.600" fontWeight="700" fontSize="xs" letterSpacing="0.16em" mb={3}>
-                SELECTED WORK
-              </Text>
-              <Heading as="h2" fontSize={{ base: '3xl', md: '4xl' }} mb={4}>
-                Projects built around real use cases.
-              </Heading>
-              <Text color="gray.600" fontSize="lg" lineHeight="1.8">
-                A mix of web platforms, SaaS tools, and interactive experiences. Open a project to see what it does and the main features behind it.
-              </Text>
-            </Box>
-            <HStack spacing={2} flexWrap="wrap">
-              {filters.map((filter) => (
-                <Button
-                  key={filter}
-                  size="sm"
-                  variant={activeFilter === filter ? 'solid' : 'outline'}
-                  colorScheme="blue"
-                  onClick={() => setActiveFilter(filter)}
-                >
-                  {filter === 'All' ? 'All projects' : filter}
-                </Button>
-              ))}
-            </HStack>
-          </Flex>
-
-          <SimpleGrid columns={{ base: 1, md: 2, xl: 3 }} spacing={6}>
-            {visibleProjects.map((project, index) => (
-              <MotionBox
-                key={project.id}
-                initial={{ opacity: 0, y: 18 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.12 }}
-                transition={{ duration: 0.4, delay: Math.min(index * 0.05, 0.2) }}
+    <section className="section section--white" id="projects">
+      <div className="container">
+        <div className="projects-header">
+          <div>
+            <p className="section-kicker">Selected work</p>
+            <h2 className="section-heading">A few projects I’ve worked on.</h2>
+            <p className="section-intro">
+              A mix of live products, development work and concepts. Open a project to see a little more.
+            </p>
+          </div>
+          <div className="project-filters" aria-label="Filter projects">
+            {filters.map((filter) => (
+              <button
+                type="button"
+                className={activeFilter === filter ? 'filter-button is-active' : 'filter-button'}
+                aria-pressed={activeFilter === filter}
+                key={filter}
+                onClick={() => setActiveFilter(filter)}
               >
-                <ProjectCard project={project} onDetails={() => openDetails(project)} />
-              </MotionBox>
+                {filter === 'All' ? 'All work' : filter}
+              </button>
             ))}
-          </SimpleGrid>
-        </VStack>
-      </Container>
+          </div>
+        </div>
 
-      <Modal isOpen={isOpen} onClose={onClose} size="3xl" isCentered scrollBehavior="inside">
-        <ModalOverlay backdropFilter="blur(8px)" bg="blackAlpha.600" />
-        <ModalContent rounded="2xl" overflow="hidden" mx={3}>
-          {selectedProject && (
-            <>
-              <ModalHeader pr={14} pb={2}>
-                {selectedProject.title}
-              </ModalHeader>
-              <ModalCloseButton />
-              <ModalBody pb={7}>
-                <Box rounded="xl" overflow="hidden" bg="gray.100" mb={5}>
-                  <Image src={selectedProject.image} alt={selectedProject.title} w="100%" maxH="460px" objectFit="contain" />
-                </Box>
-                <Badge mb={3} colorScheme="blue" rounded="full" px={3} py={1}>
-                  {selectedProject.status}
-                </Badge>
-                <Text color="gray.700" lineHeight="1.85" mb={6}>
-                  {selectedProject.details}
-                </Text>
-                <Heading as="h4" fontSize="md" mb={3}>Highlights</Heading>
-                <VStack align="stretch" spacing={2} mb={6}>
-                  {selectedProject.features.map((feature) => (
-                    <HStack key={feature} align="flex-start" spacing={3}>
-                      <Box mt="8px" boxSize="7px" rounded="full" bg="brand.500" flexShrink={0} />
-                      <Text color="gray.600" fontSize="sm">{feature}</Text>
-                    </HStack>
-                  ))}
-                </VStack>
-                <Heading as="h4" fontSize="md" mb={3}>Tools & focus areas</Heading>
-                <Flex wrap="wrap" gap={2} mb={6}>
-                  {selectedProject.stack.map((item) => (
-                    <Badge key={item} bg="gray.100" color="gray.700" textTransform="none" px={3} py={1.5}>
-                      {item}
-                    </Badge>
-                  ))}
-                </Flex>
-                {selectedProject.liveUrl && (
-                  <Button
-                    as="a"
-                    href={selectedProject.liveUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    colorScheme="blue"
-                    rightIcon={<FaExternalLinkAlt />}
-                  >
-                    Visit live project
-                  </Button>
-                )}
-              </ModalBody>
-            </>
-          )}
-        </ModalContent>
-      </Modal>
-    </Box>
+        <div className="project-grid">
+          {visibleProjects.map((project) => (
+            <article className="project-card" key={project.id}>
+              <div className="project-image-wrap">
+                <img className="project-image" src={project.image} alt={project.title} loading="lazy" />
+              </div>
+              <div className="project-card-body">
+                <p className="project-category">{project.category}{project.status ? ` · ${project.status}` : ''}</p>
+                <h3 className="project-title">{project.title}</h3>
+                <p className="project-description">{project.description}</p>
+                <div className="project-tags">
+                  {project.tags.map((tag) => <span className="project-tag" key={tag}>{tag}</span>)}
+                </div>
+                <div className="project-actions">
+                  <button className="details-button" type="button" onClick={() => setSelectedProject(project)}>
+                    More details <FaArrowRight />
+                  </button>
+                  {project.url ? (
+                    <a className="text-link" href={project.url} target="_blank" rel="noreferrer">
+                      Visit <FaArrowUpRightFromSquare />
+                    </a>
+                  ) : (
+                    <span className="text-link" aria-label="No public link available">Preview</span>
+                  )}
+                </div>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+
+      {selectedProject && (
+        <div className="project-modal-backdrop" role="presentation" onMouseDown={(event) => {
+          if (event.target === event.currentTarget) setSelectedProject(null)
+        }}>
+          <section className="project-modal" role="dialog" aria-modal="true" aria-labelledby="project-dialog-title">
+            <button className="modal-close" type="button" aria-label="Close project details" onClick={() => setSelectedProject(null)}>
+              <FaXmark />
+            </button>
+            <img className="project-modal-image" src={selectedProject.image} alt="" />
+            <p className="project-category">{selectedProject.category}{selectedProject.status ? ` · ${selectedProject.status}` : ''}</p>
+            <h3 id="project-dialog-title">{selectedProject.title}</h3>
+            <p>{selectedProject.details}</p>
+            <h4>What’s included</h4>
+            <ul className="modal-list">
+              {selectedProject.highlights.map((highlight) => <li key={highlight}>{highlight}</li>)}
+            </ul>
+            <div className="project-tags">
+              {selectedProject.tags.map((tag) => <span className="project-tag" key={tag}>{tag}</span>)}
+            </div>
+            {selectedProject.url && (
+              <div style={{ marginTop: 22 }}>
+                <a className="button-primary" href={selectedProject.url} target="_blank" rel="noreferrer">
+                  {selectedProject.urlLabel ?? 'Visit project'} <FaArrowUpRightFromSquare size={11} />
+                </a>
+              </div>
+            )}
+          </section>
+        </div>
+      )}
+    </section>
   )
 }

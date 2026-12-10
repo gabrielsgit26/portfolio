@@ -1,65 +1,91 @@
-import { Badge, Box, Container, Heading, Icon, SimpleGrid, Text, VStack, Flex } from '@chakra-ui/react'
-import { FaCode, FaServer, FaRobot } from 'react-icons/fa'
+import {
+  SiReact,
+  SiNextdotjs,
+  SiJavascript,
+  SiTypescript,
+  SiHtml5,
+  SiCss3,
+  SiNodedotjs,
+  SiPython,
+  SiPostgresql,
+  SiPrisma,
+  SiGithub,
+  SiVercel,
+  SiOpenai,
+} from 'react-icons/si'
+import { FaCode, FaEnvelope, FaGamepad } from 'react-icons/fa6'
 import type { IconType } from 'react-icons'
 
-const groups: { title: string; description: string; icon: IconType; skills: string[] }[] = [
+type Skill = {
+  label: string
+  icon: IconType
+  color: string
+}
+
+const groups: { title: string; skills: Skill[] }[] = [
   {
-    title: 'Frontend development',
-    description: 'Interfaces that feel clear, responsive, and consistent across devices.',
-    icon: FaCode,
-    skills: ['React', 'Next.js', 'TypeScript', 'JavaScript', 'HTML5', 'CSS3', 'Responsive UI', 'UI/UX implementation'],
+    title: 'Frontend',
+    skills: [
+      { label: 'React', icon: SiReact, color: '#149eca' },
+      { label: 'Next.js', icon: SiNextdotjs, color: '#202522' },
+      { label: 'TypeScript', icon: SiTypescript, color: '#3178c6' },
+      { label: 'JavaScript', icon: SiJavascript, color: '#c7a72a' },
+      { label: 'HTML5', icon: SiHtml5, color: '#e45d32' },
+      { label: 'CSS3', icon: SiCss3, color: '#286fc4' },
+    ],
   },
   {
     title: 'Backend & data',
-    description: 'Application logic, integrations, and data models that support real workflows.',
-    icon: FaServer,
-    skills: ['Node.js', 'Python', 'REST APIs', 'PostgreSQL', 'Prisma', 'SQL', 'SMTP / IMAP', 'Authentication'],
+    skills: [
+      { label: 'Node.js', icon: SiNodedotjs, color: '#568b4c' },
+      { label: 'Python', icon: SiPython, color: '#3572a5' },
+      { label: 'PostgreSQL', icon: SiPostgresql, color: '#41698c' },
+      { label: 'Prisma', icon: SiPrisma, color: '#334155' },
+      { label: 'REST APIs', icon: FaCode, color: '#69756d' },
+      { label: 'Email protocols', icon: FaEnvelope, color: '#b85f43' },
+    ],
   },
   {
-    title: 'Automation & products',
-    description: 'Tools that connect services, reduce repetitive work, and make products more useful.',
-    icon: FaRobot,
-    skills: ['SaaS development', 'Workflow automation', 'AI API integration', 'Email campaign systems', 'Multiplayer game systems', 'Git & GitHub'],
+    title: 'Tools & areas',
+    skills: [
+      { label: 'GitHub', icon: SiGithub, color: '#24292f' },
+      { label: 'Vercel', icon: SiVercel, color: '#202522' },
+      { label: 'AI integrations', icon: SiOpenai, color: '#4b7562' },
+      { label: 'Game development', icon: FaGamepad, color: '#7c5aa6' },
+    ],
   },
 ]
 
 export const Skills = () => (
-  <Box as="section" id="skills" py={{ base: 20, md: 28 }} bg="surface.page">
-    <Container maxW="1240px" px={{ base: 4, md: 7 }}>
-      <VStack align="stretch" spacing={10}>
-        <Box maxW="720px">
-          <Text color="brand.600" fontWeight="700" fontSize="xs" letterSpacing="0.16em" mb={3}>WHAT I WORK WITH</Text>
-          <Heading as="h2" fontSize={{ base: '3xl', md: '4xl' }} mb={4}>
-            Skills for building complete products.
-          </Heading>
-          <Text color="gray.600" fontSize="lg" lineHeight="1.8">
-            A practical toolkit across the interface, application layer, and the systems that connect them.
-          </Text>
-        </Box>
-        <SimpleGrid columns={{ base: 1, md: 3 }} spacing={5}>
-          {groups.map((group) => (
-            <Box key={group.title} bg="white" border="1px solid" borderColor="gray.200"
-              rounded="2xl" p={{ base: 6, md: 7 }} boxShadow="0 8px 28px rgba(15,23,42,0.04)" h="100%">
-              <Flex display="inline-flex" alignItems="center" justifyContent="center"
-                boxSize="46px" rounded="xl" bg="blue.50" color="brand.600" mb={5}>
-                <Icon as={group.icon} boxSize={5} />
-              </Flex>
-              <Heading as="h3" fontSize="lg" mb={2}>{group.title}</Heading>
-              <Text color="gray.600" fontSize="sm" lineHeight="1.7" minH={{ md: '72px' }}>
-                {group.description}
-              </Text>
-              <Flex wrap="wrap" gap={2} mt={5}>
-                {group.skills.map((skill) => (
-                  <Badge key={skill} bg="gray.100" color="gray.700" fontSize="xs"
-                    fontWeight="600" rounded="md" px={2.5} py={1.5} textTransform="none">
-                    {skill}
-                  </Badge>
-                ))}
-              </Flex>
-            </Box>
-          ))}
-        </SimpleGrid>
-      </VStack>
-    </Container>
-  </Box>
+  <section className="section" id="skills">
+    <div className="container skills-layout">
+      <div>
+        <p className="section-kicker">Tools of the trade</p>
+        <h2 className="section-heading">The tools I use to bring ideas to life.</h2>
+        <p className="section-intro">
+          I choose the stack around the needs of the project. These are some of the languages,
+          frameworks and tools I&apos;ve worked with.
+        </p>
+      </div>
+
+      <div className="skills-groups">
+        {groups.map((group) => (
+          <article className="skill-group" key={group.title}>
+            <h3>{group.title}</h3>
+            <div className="skill-list">
+              {group.skills.map((skill) => {
+                const SkillIcon = skill.icon
+                return (
+                  <span className="skill-item" key={skill.label}>
+                    <SkillIcon style={{ color: skill.color }} aria-hidden="true" />
+                    {skill.label}
+                  </span>
+                )
+              })}
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
 )
