@@ -343,7 +343,7 @@ img {
 
 .hero-visual img {
   width: 100%;
-  aspect-ratio: 8 / 3;
+  aspect-ratio: 3 / 2;
   object-fit: cover;
 }
 
@@ -559,7 +559,7 @@ img {
 .project-image-wrap {
   position: relative;
   overflow: hidden;
-  aspect-ratio: 4 / 3;
+  aspect-ratio: 3 / 2;
   background: #eeefeb;
 }
 
